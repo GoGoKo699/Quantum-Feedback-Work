@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     env:
-      CAPTURE_REVISION: a5e375384b88b3bc682071c8e413836d2da3d0d2
+      CAPTURE_REVISION: 5ac21b4f7b76c1771e8de755955af958e4ea1bbd
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
-          ref: a5e375384b88b3bc682071c8e413836d2da3d0d2
+          ref: 5ac21b4f7b76c1771e8de755955af958e4ea1bbd
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -33,14 +33,32 @@ jobs:
       - name: Inspect the pinned GitHub rendering at both widths
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
-          node _collector/verification/hosted_math/capture_hosted_math.cjs \
-            --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
-            --revision "$CAPTURE_REVISION" --output "$RUNNER_TEMP/hosted-math"
+          previous=""
+          for attempt in 1 2 3 4 5; do
+            out="$RUNNER_TEMP/hosted-math-$attempt"
+            resume=()
+            if [ -n "$previous" ]; then
+              resume=(--resume-from "$previous")
+            fi
+            if node _collector/verification/hosted_math/capture_hosted_math.cjs \
+                --root "$GITHUB_WORKSPACE" --repository "$GITHUB_REPOSITORY" \
+                --revision "$CAPTURE_REVISION" --output "$out" "${resume[@]}"; then
+              mv "$out" "$RUNNER_TEMP/hosted-math"
+              exit 0
+            fi
+            if ! grep -q 'transport_failure' "$out/hosted-report.json"; then
+              mv "$out" "$RUNNER_TEMP/hosted-math"
+              exit 1
+            fi
+            previous="$out"
+          done
+          mv "$previous" "$RUNNER_TEMP/hosted-math"
+          exit 1
       - name: Retain comparisons and screenshots
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: hosted-math-a5e375384b88b3bc682071c8e413836d2da3d0d2
+          name: hosted-math-5ac21b4f7b76c1771e8de755955af958e4ea1bbd
           path: ${{ runner.temp }}/hosted-math
           if-no-files-found: error
           retention-days: 14
