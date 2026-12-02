@@ -13,6 +13,7 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information***,
 | [Chapter 5, §§5.1.1–5.1.2](https://jhwatrous.github.io/TQI.5.pdf#page=1) and [§§5.2.1–5.2.2](https://jhwatrous.github.io/TQI.5.pdf#page=16) | Shannon entropy measures the label distribution. Von Neumann entropy measures the spectrum of a quantum state. Relative entropy supplies the variational bound relating energy and entropy. |
 | [Chapter 5, §5.3.1](https://jhwatrous.github.io/TQI.5.pdf#page=35) | The spectrum of $\rho^{\otimes n}$ consists of probabilities of independent strings. Typical strings are the starting point for the many-copy construction. |
 | [Chapter 5, §5.3.3](https://jhwatrous.github.io/TQI.5.pdf#page=45) | The Holevo information is the reduction in average von Neumann entropy when the classical ensemble label is known. |
+| [Chapter 7, §7.1.2 and Theorem 7.15](https://cs.uwaterloo.ca/~watrous/TQI/TQI.7.pdf#page=18) | The permutation operators and the permutation-invariant operators form mutual commutants. The sector proof uses this algebra to identify the allowed direct-sum battery controls. |
 
 The project uses natural logarithms, so both label entropy and quantum entropy are in nats. A uniform bit contributes $\ln 2$. Its reset charge $k_B T\ln 2$ is the ideal reversible average per record over independent repetitions, for a degenerate classical register reset in isolation.
 
@@ -59,5 +60,11 @@ For $n$ Bell pairs, a single measured bit and its conditional flip leave the bat
 ## Fixed labels and the spacing of energy levels
 
 For Gibbs qubits at a fixed positive input inverse temperature, the optimal fixed-label gain stays bounded as the block grows. Neighboring energy shells have an asymptotic ratio of cumulative counts. Matching a Schmidt rank to the shifted ladder can move it across an integer number of shells and across part of one boundary shell. The boundary contribution survives at large block size. With reset, a rare second label can be useful when equal label probabilities give a negative gain. A nonlattice spectrum has a different counting law at fixed energy shifts. There, at interior entropy and below the reset threshold, uniform labels attain the limiting optimum. The shell and nonlattice arguments are supplied in the scientific proof. [Fixed-label analysis](../science/lattice_feedback.md)
+
+## One bit across permutation sectors
+
+If Bob's unitary commutes with every cell permutation, Schur–Weyl duality expresses it as a direct sum of unitaries on the representation spaces. The unitary acts trivially on their multiplicity spaces. Averaging the conditional states over cell permutations preserves both the bit probabilities and the mean energy. The purification-to-ensemble construction then supplies the admissible positive decompositions in each sector, and the isometry and passive ordering apply to the sector spectra.
+
+The controller sends one bit for the entire battery. Each bit value selects one direct-sum unitary, with a fixed unitary in every sector. The optimization therefore shifts the bit-1 ladder by the same amount everywhere. The reset entropy uses the sum of the bit-1 probabilities over all sectors. For tied upper-level populations, many source eigenvectors share a population while the low-energy slot count in a typical sector grows cubically. This yields the $`n^{1/6}`$ incremental law at fixed reset price. You can check the finite example by taking $`n=4`$ and $`k_BT=1`$. The tied populations give an increment of $`0.05477317`$, and the distinct populations give zero. [Sector proof](../science/permutation_symmetric_qutrits.md) · [Collective-Fluctuation-Work](https://github.com/GoGoKo699/Collective-Fluctuation-Work/blob/main/science/tied_qutrit_feedback.md)
 
 Continue to the [30-milestone map](MILESTONES.md).

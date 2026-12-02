@@ -10,6 +10,7 @@
 - [Bell-pair implementation](science/bell_pair_circuit.md). Reversible energy rank algorithm and work from fixed and sublinear message sizes.
 - [Feedback rate](science/rate_feedback.md). Gibbs-energy curve, entropy-rate converse and attainable coding.
 - [Lattice feedback](science/lattice_feedback.md). Fixed-label limit at finite temperature, optimal record probabilities and nonlattice limit.
+- [Permutation-symmetric qutrit feedback](science/permutation_symmetric_qutrits.md). Sectorwise sorting with one global record and a charged isolated reset.
 - [Related work](references/RELATED_WORK.md). Prior results and distinctions among thermodynamic operations.
 
 ## Study and reproduce
