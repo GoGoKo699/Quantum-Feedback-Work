@@ -22,7 +22,7 @@ Write the purification in its Schmidt bases, with nonzero squared Schmidt coeffi
 
 ```math
 \sigma_j = \sqrt{\rho}\,F_j^{\mathsf T}\sqrt{\rho},
-\qquad \sum_j \sigma_j=\rho,\qquad p_j=\operatorname{Tr}\sigma_j.
+\qquad \sum_j \sigma_j=\rho,\qquad p_j=\mathrm{Tr}\sigma_j.
 ```
 
 The transpose comes from contracting Alice's index in the Schmidt sum. Conversely, the inverse square root on the support of $\rho$ gives a POVM from any positive decomposition of $\rho$. The normalized conditional state, when $p_j>0$, is $\sigma_j/p_j$. This translation lets us describe a feedback protocol in terms of positive matrices instead of particular measurement hardware. [Model](../science/model.md) · [Finite feedback](../science/finite_feedback.md)
