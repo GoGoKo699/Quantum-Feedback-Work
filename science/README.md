@@ -1,0 +1,9 @@
+# Scientific account
+
+Read the [model](model.md) for operations, the observable and the reset accounting. The [finite theorem](finite_feedback.md) describes the reachable probability arrays and their energy-optimal assignments. It is the basis for three subsequent routes.
+
+- [Bell-pair circuit](bell_pair_circuit.md) turns the replicated energy ladder into a reversible protocol and gives the fixed- and sublinear-bit laws for a flat marginal.
+- [Lattice feedback](lattice_feedback.md) gives the fixed-label limit at finite temperature and shows how an isolated reset charge changes the best feedback probabilities.
+- [Feedback rate](rate_feedback.md) establishes the extensive energy–entropy law when the message alphabet can grow exponentially.
+
+At zero feedback the model includes ordinary passive rearrangement. At large feedback alphabets it includes full pure-state assistance. The useful intermediate regime is set jointly by the message alphabet and the entropy of the record actually produced. [Related work](../references/RELATED_WORK.md) identifies the established ingredients and the changes in operational assumptions.
