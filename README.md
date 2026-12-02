@@ -10,7 +10,7 @@ For $`n`$ supplied Bell pairs with battery qubit gap $`\Delta`$, **one feedback 
 
 The bit is uniform, so its isolated reset costs $`k_BT\ln 2`$. An explicit reversible Hamming-rank circuit attains the work formula using $`O(n^3)`$ elementary gates and clean work bits. With $`b`$ bits growing sublinearly in $`n`$, the leading work is $`\Delta\sqrt{nb\ln 2/2}`$. For positive-temperature Gibbs inputs and a fixed message count, the extra work stays bounded. For Gibbs qubits, the discrete energy ladder can make a biased feedback record optimal even when a uniform one costs more to reset than the work it yields.
 
-For passive qutrits under permutation-symmetric feedback, one global bit gives a different finite-size law. With levels $(0,1,2)$ and a fixed isolated reset price $k_BT$, the incremental work over optimal zero-message control is $0.5521796\,n^{1/6}+o(n^{1/6})$ for populations $(0.6,0.2,0.2)$. For $(0.6,0.26,0.14)$ it approaches a finite, temperature-dependent limit. [Collective-Fluctuation-Work](https://github.com/GoGoKo699/Collective-Fluctuation-Work/blob/main/science/tied_qutrit_feedback.md) derives the tied-sector fluctuation law.
+For passive qutrits under permutation-symmetric feedback, one global bit gives a different finite-size law. With levels $`(0,1,2)`$ and a fixed isolated reset price $`k_BT`$, the incremental work over optimal zero-message control is $`0.5521796\,n^{1/6}+o(n^{1/6})`$ for populations $`(0.6,0.2,0.2)`$. For $`(0.6,0.26,0.14)`$ it approaches a finite, temperature-dependent limit. [Collective-Fluctuation-Work](https://github.com/GoGoKo699/Collective-Fluctuation-Work/blob/main/science/tied_qutrit_feedback.md) derives the tied-sector fluctuation law.
 
 ## Read the science
 

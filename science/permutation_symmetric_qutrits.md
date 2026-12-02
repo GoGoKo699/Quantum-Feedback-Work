@@ -4,7 +4,7 @@ The population tie changes the scaling of incremental work. For `(0.6, 0.2, 0.2)
 
 ## Model and accounting
 
-Let $`H=\operatorname{diag}(0,1,2)`$ and let the supplied battery marginal be $`\rho^{\otimes n}`$, with $`\rho=\operatorname{diag}(p_0,p_1,p_2)`$ in the energy basis. The controller holds a full purification and sends at most a binary outcome. Each of the two battery unitaries commutes with every site permutation. Work is mean battery-energy decrease under cyclic driving. The degenerate record is erased in isolation at cost $`\tau h(q)`$, where $`\tau=k_BT`$, $`q=\Pr(1)`$ and $`h(q)=-q\ln q-(1-q)\ln(1-q)`$. A constant record is allowed. All energies and `tau` are in units of the adjacent energy gap. The shared preparation is supplied and consumed, as in Quantum-Feedback-Work.
+Let $`H=\mathrm{diag}(0,1,2)`$ and let the supplied battery marginal be $`\rho^{\otimes n}`$, with $`\rho=\mathrm{diag}(p_0,p_1,p_2)`$ in the energy basis. The controller holds a full purification and sends at most a binary outcome. Each of the two battery unitaries commutes with every site permutation. Work is mean battery-energy decrease under cyclic driving. The degenerate record is erased in isolation at cost $`\tau h(q)`$, where $`\tau=k_BT`$, $`q=\Pr(1)`$ and $`h(q)=-q\ln q-(1-q)\ln(1-q)`$. A constant record is allowed. All energies and `tau` are in units of the adjacent energy gap. The shared preparation is supplied and consumed, as in Quantum-Feedback-Work.
 
 Schur–Weyl duality decomposes the battery as the direct sum of $`V_\lambda\otimes M_\lambda`$ over partitions $`\lambda=(\lambda_1,\lambda_2,\lambda_3)`$ of `n`. The marginal, Hamiltonian and each allowed unitary act as identity on the multiplicity spaces $`M_\lambda`$. Define $`w_\lambda`$ as the sector probability, $`R_\lambda`$ as the normalized density matrix on $`V_\lambda`$, and $`K_\lambda`$ as its Hamiltonian shifted by the sector floor $`\lambda_2+2\lambda_3`$. Sector weights are unchanged after averaging over the outcomes. The initial energy above the averaged sector floor is therefore the same in both protocols, so incremental work is the decrease in optimal final energy above that floor after adding reset.
 
@@ -101,15 +101,7 @@ with limiting probability density $`(1-x)^2x^r`$. For target excitation below bo
 C=12^{1/3}(1-x)^2\sum_{r\ge0}x^r\int_{I_r}u^{1/3}\,du.
 ```
 
-For a uniform bound on sectors with `g>=m`, the total rank through shell `r` is at most a constant times `M(r+1)^2` for `r<=epsilon m`. Choose a small fixed `epsilon` so the corresponding target energy lies below both gaps. The energy divided by $`M^{1/3}`$ is then bounded by a constant times `(r+1)^(2/3)`. In higher shells, the original states through shell `r` have excitation at most `m+2r`, which also bounds the assigned energies through that shell. The multiplicity in shell `r` is at most `(r+1)(M+r)`, so the geometric weight controls the tail uniformly. The two-list result has the same bounds. Sectors with `g<m` can be discarded at exponentially small cost using multinomial concentration and the polynomial likelihood bound below.
-
-The tied Schur gap satisfies $`m/\sqrt n\Rightarrow\sqrt{2p_1}\,\chi_3`$. An elementary derivation compares the Schur probability $`f_\lambda s_\lambda(p)`$ to the multinomial probability on the sorted count vector `lambda`. Their ratio is the product of the character ratio just calculated and
-
-```math
-\frac{(g+1)(g+m+2)(m+1)}{(\lambda_1+2)(\lambda_1+1)(\lambda_2+1)}.
-```
-
-Near $`\lambda/n=(p_0,p_1,p_1)`$ the combined ratio is asymptotic to $`(m+1)^2/(np_1)`$ for growing `m`. It is bounded there by a constant times that ratio, because the character ratio is at most a constant times `M`. Away from that neighborhood it grows at most polynomially. Thus the limit of the multinomial difference $`(\lambda_2-\lambda_3)/\sqrt n`$, a centered Gaussian of variance `2p1`, is reweighted on the positive half-axis by the squared gap divided by `p1`. This yields the stated chi law and uniform integrability for the moments used here. It is also a special case of the inhomogeneous random-word limit of Houdré and Xu.
+The [tied-sector proof in Collective-Fluctuation-Work](https://github.com/GoGoKo699/Collective-Fluctuation-Work/blob/main/science/tied_qutrit_feedback.md) controls the geometric shell tail uniformly and averages the sector asymptotics. In the Schur law, the gap $`m/\sqrt n`$ converges to $`\sqrt{2p_1}\,\chi_3`$, where $`\chi_3`$ is the length of a three-dimensional standard Gaussian vector. This follows by reweighting the multinomial gap with the squared gap factor from the hook dimension and the tied character. The same comparison gives convergence of the moments used in the energy average.
 
 The averaged zero-message residual has leading coefficient
 
