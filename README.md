@@ -1,0 +1,39 @@
+# Quantum Feedback Work
+
+**How much work can a quantum battery yield when its controller can send only a few bits?** For a supplied pure battery–controller state, a hard limit of $`M`$ classical messages gives an exact finite-block optimization. A projective measurement that groups Schmidt-basis states, followed by a conditional battery unitary, attains the optimum even when the objective charges for resetting the record.
+
+For $`n`$ supplied Bell pairs with battery qubit gap $`\Delta`$, **one feedback bit** gives extra gross mean work
+
+```math
+\Delta\sqrt{\frac{n}{2\pi}}+o(\sqrt n).
+```
+
+The bit is uniform, so its isolated reset costs $`k_BT\ln 2`$. An explicit reversible Hamming-rank circuit attains the work formula using $`O(n^3)`$ elementary gates and clean work bits. With $`b`$ bits growing sublinearly in $`n`$, the leading work is $`\Delta\sqrt{nb\ln 2/2}`$. At finite battery temperature and fixed message count, the extra work is instead bounded. For Gibbs qubits, the discrete energy ladder can make a biased feedback record optimal even when a uniform one costs more to reset than the work it yields.
+
+## Read the science
+
+| Question | Result and proof |
+|---|---|
+| What operations and work accounting are assumed? | [Model and results](science/model.md) |
+| What can a finite message alphabet accomplish? | [Exact finite feedback](science/finite_feedback.md) characterizes the entire reachable record-and-energy population set using majorization, and gives exact gross and reset-paid optima. |
+| What changes when bits grow linearly with the block size? | [Feedback rate](science/rate_feedback.md) gives the Gibbs-energy curve and the optimal record entropy rate. |
+| How do discrete energies affect a fixed number of labels? | [Lattice feedback](science/lattice_feedback.md) gives the limiting Gibbs-qubit cost, the reset threshold and the one-bit optimization. |
+| How can one implement the Bell-pair optimum? | [Bell-pair circuit](science/bell_pair_circuit.md) gives the rank and unrank algorithms, gate counts and finite-size formulas. |
+
+The work observable is the mean energy decrease under conditional cyclic driving. The controller has access to the full purifying register, and the input pairs are consumed. The reset term refers to a degenerate classical record erased without side information. The [related-work account](references/RELATED_WORK.md) compares the task with unrestricted daemonic ergotropy, assisted work distillation and coherent thermodynamic feedback.
+
+## Learn the project
+
+The educational anchor is **John Watrous, *The Theory of Quantum Information* (2018)**. The [Watrous bridge](learning/WATROUS_BRIDGE.md) connects purification, majorization and entropy to the proof. The [30-milestone map](learning/MILESTONES.md) connects those tools to the finite, circuit and asymptotic results.
+
+## Reproduce the finite checks
+
+```bash
+python3 verification/verify.py
+```
+
+The standard-library suite checks finite spectrum assignments, the Bell rank circuit and thermal qubit benchmarks. See [verification](verification/README.md) for the checked regimes and expected results.
+
+## Purpose and contact
+
+This repository serves as a record of the work and a guide for the author’s self-directed learning. For discussion or potential collaboration, please contact Ruge Lin at [gogoko699@gmail.com](mailto:gogoko699@gmail.com).

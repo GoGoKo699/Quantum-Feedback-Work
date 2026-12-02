@@ -1,0 +1,19 @@
+# Quantum Feedback Work
+
+> Exact work extraction with a bounded classical message from the purifier of a quantum battery. A Schmidt-bin measurement and conditional unitaries attain the energy and record-reset optimum.
+
+## Read the results
+
+- [Overview](README.md). Question, principal claims, scope and reproduction.
+- [Model](science/model.md). Allowed operations, mean energy and isolated record reset.
+- [Exact finite feedback](science/finite_feedback.md). Attainable population arrays, proof and shifted energy ladders.
+- [Bell-pair implementation](science/bell_pair_circuit.md). Reversible energy rank algorithm and work from fixed and sublinear message sizes.
+- [Feedback rate](science/rate_feedback.md). Gibbs-energy curve, entropy-rate converse and attainable coding.
+- [Lattice feedback](science/lattice_feedback.md). Fixed-label limit at finite temperature, optimal record probabilities and nonlattice limit.
+- [Related work](references/RELATED_WORK.md). Prior results and distinctions among thermodynamic operations.
+
+## Study and reproduce
+
+- [Watrous bridge](learning/WATROUS_BRIDGE.md). Textbook sections, notation and their connections to the project.
+- [Milestones](learning/MILESTONES.md). Conceptual progression from the foundations through each proof and application.
+- [Verification](verification/README.md). Finite tests and their scope.
