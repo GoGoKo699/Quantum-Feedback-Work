@@ -8,7 +8,9 @@ For $`n`$ supplied Bell pairs with battery qubit gap $`\Delta`$, **one feedback 
 \Delta\sqrt{\frac{n}{2\pi}}+o(\sqrt n).
 ```
 
-The bit is uniform, so its isolated reset costs $`k_BT\ln 2`$. An explicit reversible Hamming-rank circuit attains the work formula using $`O(n^3)`$ elementary gates and clean work bits. With $`b`$ bits growing sublinearly in $`n`$, the leading work is $`\Delta\sqrt{nb\ln 2/2}`$. At finite battery temperature and fixed message count, the extra work is instead bounded. For Gibbs qubits, the discrete energy ladder can make a biased feedback record optimal even when a uniform one costs more to reset than the work it yields.
+The bit is uniform, so its isolated reset costs $`k_BT\ln 2`$. An explicit reversible Hamming-rank circuit attains the work formula using $`O(n^3)`$ elementary gates and clean work bits. With $`b`$ bits growing sublinearly in $`n`$, the leading work is $`\Delta\sqrt{nb\ln 2/2}`$. For positive-temperature Gibbs inputs and a fixed message count, the extra work stays bounded. For Gibbs qubits, the discrete energy ladder can make a biased feedback record optimal even when a uniform one costs more to reset than the work it yields.
+
+For passive qutrits under permutation-symmetric feedback, one global bit gives a different finite-size law. With levels $(0,1,2)$ and a fixed isolated reset price $k_BT$, the incremental work over optimal zero-message control is $0.5521796\,n^{1/6}+o(n^{1/6})$ for populations $(0.6,0.2,0.2)$. For $(0.6,0.26,0.14)$ it approaches a finite, temperature-dependent limit. [Collective-Fluctuation-Work](https://github.com/GoGoKo699/Collective-Fluctuation-Work/blob/main/science/tied_qutrit_feedback.md) derives the tied-sector fluctuation law.
 
 ## Read the science
 
@@ -18,6 +20,7 @@ The bit is uniform, so its isolated reset costs $`k_BT\ln 2`$. An explicit rever
 | What can a finite message alphabet accomplish? | [Exact finite feedback](science/finite_feedback.md) characterizes the entire reachable record-and-energy population set using majorization, and gives exact gross and reset-paid optima. |
 | What changes when bits grow linearly with the block size? | [Feedback rate](science/rate_feedback.md) gives the Gibbs-energy curve and the optimal record entropy rate. |
 | How do discrete energies affect a fixed number of labels? | [Lattice feedback](science/lattice_feedback.md) gives the limiting Gibbs-qubit cost, the reset threshold and the one-bit optimization. |
+| How much work can one bit add under permutation-symmetric control? | [Passive qutrit feedback](science/permutation_symmetric_qutrits.md) gives the exact sector sort, the global reset charge and the asymptotic comparison. |
 | How can one implement the Bell-pair optimum? | [Bell-pair circuit](science/bell_pair_circuit.md) gives the rank and unrank algorithms, gate counts and finite-size formulas. |
 
 The work observable is the mean energy decrease under conditional cyclic driving. The controller has access to the full purifying register, and the input pairs are consumed. The reset term refers to a degenerate classical record erased without side information. The [related-work account](references/RELATED_WORK.md) compares the task with unrestricted daemonic ergotropy, assisted work distillation and coherent thermodynamic feedback.
@@ -30,9 +33,10 @@ The educational anchor is **John Watrous, *The Theory of Quantum Information* (2
 
 ```bash
 python3 verification/verify.py
+python3 verification/verify_one_bit.py
 ```
 
-The standard-library suite checks finite spectrum assignments, the Bell rank circuit and thermal qubit benchmarks. See [verification](verification/README.md) for the checked regimes and expected results.
+The standard-library suites check finite spectrum assignments, the Bell rank circuit, thermal qubit benchmarks and the permutation-symmetric qutrit results. See [verification](verification/README.md) for the checked regimes and expected results.
 
 ## Purpose and contact
 
