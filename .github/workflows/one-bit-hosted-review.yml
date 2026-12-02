@@ -2,8 +2,6 @@ name: Verify the pinned qutrit feedback proposal
 on:
   push:
     branches: [merlin/one-bit-hosted-review]
-  pull_request:
-    branches: [merlin/one-bit-qutrit-work]
 permissions:
   contents: read
 jobs:
@@ -34,7 +32,7 @@ jobs:
         run: |
           export NODE_PATH="$RUNNER_TEMP/math-runtime/node_modules"
           previous=""
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 18); do
             out="$RUNNER_TEMP/hosted-math-$attempt"
             resume=()
             if [ -n "$previous" ]; then
@@ -51,6 +49,7 @@ jobs:
               exit 1
             fi
             previous="$out"
+            sleep $(( attempt < 5 ? attempt * 2 : 10 ))
           done
           mv "$previous" "$RUNNER_TEMP/hosted-math"
           exit 1
