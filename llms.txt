@@ -1,11 +1,13 @@
 # Quantum Feedback Work
 
-> Exact work extraction with a bounded classical message from the purifier of a quantum battery. A Schmidt-bin measurement and conditional unitaries attain the energy and record-reset optimum.
+> Feedback work with a bounded classical record and an entropy charge for reset. Full purifications admit an exact finite optimization. Mixed sources with a Gibbs battery admit a sharp criterion for positive gain on some finite block.
 
 ## Read the results
 
 - [Overview](README.md). Question, principal claims, scope and reproduction.
 - [Model](science/model.md). Allowed operations, mean energy and isolated record reset.
+- [Mixed sources](science/mixed_sources.md). Break-even price, steering channel, rare binary effect, counted thermal cells and separable-source reduction.
+- [Adaptive readout](science/adaptive_readout.md). Separable qubit example and converse for one-copy controller measurements with unrestricted classical processing.
 - [Exact finite feedback](science/finite_feedback.md). Attainable population arrays, proof and shifted energy ladders.
 - [Bell-pair implementation](science/bell_pair_circuit.md). Reversible energy rank algorithm and work from fixed and sublinear message sizes.
 - [Feedback rate](science/rate_feedback.md). Gibbs-energy curve, entropy-rate converse and attainable coding.
