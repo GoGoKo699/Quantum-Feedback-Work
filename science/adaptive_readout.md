@@ -59,7 +59,7 @@ Let $`T`$ be the full outcome of an arbitrary measurement on one controller, wit
 \mathbb E_w x_T^2\le 1-(2p-1)^2=v_0=0.0396 .
 ```
 
-For any changed law $`P`$ on the outcomes write $`s=\mathbb E_P x_T`$. We claim
+For any changed law *P* on the outcomes write $`s=\mathbb E_P x_T`$. We claim
 
 ```math
 D(P\Vert w)\ge B s^2,\qquad
@@ -72,7 +72,7 @@ Indeed for $`t\ge0`$, expanding the exponential and bounding each absolute momen
 \log\mathbb E_w e^{\pm t x_T}\le v_0(e^t-1-t).
 ```
 
-Compare $`P`$ to the law proportional to $`e^{\pm t x_T}w`$ with the sign of $`s`$. Nonnegative relative entropy yields the lower bound $`t|s|-v_0(e^t-1-t)`$. At $`t=\ln(1+|s|/v_0)`$ this is $`f(|s|)`$ for
+Compare *P* to the law proportional to $`e^{\pm t x_T}w`$ with the sign of $`s`$. Nonnegative relative entropy yields the lower bound $`t|s|-v_0(e^t-1-t)`$. At $`t=\ln(1+|s|/v_0)`$ this is $`f(|s|)`$ for
 
 ```math
 f(y)=(v_0+y)\ln(1+y/v_0)-y .

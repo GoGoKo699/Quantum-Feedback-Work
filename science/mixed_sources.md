@@ -76,7 +76,7 @@ To realize this ratio we need an event with conditional state close to $`\sigma^
 
 Set $`\delta=k^{-1/4}`$ and $`L=-\mathrm{Tr}\,\sigma\log\omega_m`$. Use the following spectral projectors on $`k`$ blocks.
 
-- $`P`$ selects positive eigenvalues of $`\sigma^{\otimes k}`$ whose negative logarithms per block lie within $`\delta`$ of $`S(\sigma)`$.
+- *P* selects positive eigenvalues of $`\sigma^{\otimes k}`$ whose negative logarithms per block lie within $`\delta`$ of $`S(\sigma)`$.
 - $`Q`$ selects eigenvalues of $`\omega_m^{\otimes k}`$ whose negative logarithms per block lie within $`\delta`$ of $`L`$.
 
 Each projector separately passes $`\sigma^{\otimes k}`$ with probability tending to one. For $`Q`$, the relevant classical distribution is the diagonal of $`\sigma`$ in the reference basis. Both statements follow by Chebyshev's inequality for the corresponding sums of independent variables.
