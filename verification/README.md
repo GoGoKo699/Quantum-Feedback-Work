@@ -22,3 +22,20 @@ python3 verification/verify_one_bit.py
 The script enumerates the Gelfand–Tsetlin weights in each Schur sector and verifies their combined dimension, state mass and initial mean energy. It computes the zero-message work and the one-bit increment for both population vectors through 32 cells. The sector costs and outcome masses use exact integers. The finite charged values evaluate the reset entropy numerically. Exhaustive partitions independently check the two-message sort through two cells. The strict-population limit includes an analytic truncation bound, and the limiting zero at `k_BT=2` has a rational certificate. Use `--n` to select copy counts and `--limit-cutoff` to adjust the reported limit bound. [Qutrit model and proof](../science/permutation_symmetric_qutrits.md)
 
 The permutation checks use computational basis inputs and model reversible function evaluation as XOR into a target register. The finite spectrum and Gibbs checks use exact integer shell counts, with floating-point arithmetic for entropy and irrational Gibbs weights.
+
+## Mixed-source checks
+
+```sh
+python3 verification/verify_mixed.py
+```
+
+The [script](verify_mixed.py) constructs the two-qubit density from the two physical preparations, traces the measurement effect against it and compares its output to the [channel formula](../science/adaptive_readout.md). It solves the Gibbs entropy match by bisection with 100 additional cells. It also tests all nonconstant binary reports of a three-step adaptive readout whose measurement bases depend on previous outcomes.
+
+```text
+Adaptive bound 0.029797096, tilt 0.035496540, 100 extra cells 0.035146812
+254 binary compressions, largest information ratio 0.002939453
+```
+
+The price $`\beta\tau=1/30`$ lies strictly between the adaptive ceiling and the conditional work ratio. Forcing the **exact** repeated trial state instead would charge the larger exponent $`\ln(1+s/(2\sqrt{p(1-p)}))`$, obtained from the largest eigenvalue after filtering by the inverse square root of the reference. The script checks that this would reduce the ratio below 0.001 for $`s=0.01`$. That is why the [two projections](../science/mixed_sources.md#paying-for-one-rare-bit) matter.
+
+These are finite diagnostics of the proof ingredients. The compression test covers one adaptive tree. The universal adaptive bound and existence of a sufficiently large collective protocol rely on the analytical arguments.

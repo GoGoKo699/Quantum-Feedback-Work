@@ -1,6 +1,6 @@
 # Model and results
 
-How much does one additional feedback message lower the energy of a quantum battery? The controller and the battery share a supplied, known pure state. The controller can measure the entire purifying register, but the battery receives only one of at most $`M`$ classical labels.
+How much does one additional feedback message lower the energy of a quantum battery? In the full-access problem the controller and the battery share a supplied, known pure state. The controller can measure the entire purifying register, but the battery receives only one of at most $`M`$ classical labels.
 
 ## Operations and accounting
 
@@ -19,7 +19,15 @@ C_M(\rho,H;c)
 
 Padding with zero-probability labels is allowed. The net mean work in this accounting is $`\mathrm{Tr}(H\rho)-C_M(\rho,H;c)`$. The optimum with one label is the ordinary passive rearrangement. Thus the extra work attributable to feedback is $`C_1-C_M`$.
 
+## Partial access
+
+In the [mixed-source problem](mixed_sources.md), the supplied pair may be mixed. The controller has only the physical system $`C`$ of this pair. The battery marginal is thermal at inverse temperature $`\beta`$, with a finite nonconstant Hamiltonian. Take independent copies, retaining the same one-way message, cyclic control on all the batteries, and isolated reset convention. Write $`\tau=c`$ for the reset price in energy per nat. It can differ from the energy scale $`1/\beta`$. Source preparation, measurement implementation and controller hardware costs remain outside the objective.
+
+Alice's accessible battery ensembles now depend on the **joint** state. The battery spectrum alone cannot determine the optimum. The [break-even theorem](mixed_sources.md#task-and-criterion) decides when some finite block yields strictly positive net mean work. The [separable example](adaptive_readout.md) compares controller measurements with and without quantum memory across cells. The full-purification finite optimization below does not extend unchanged to these mixed inputs.
+
 ## Results and reading route
+
+These results use full access to the purifier.
 
 | Question | Result | Proof |
 |---|---|---|
